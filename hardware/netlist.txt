@@ -1,0 +1,1414 @@
+{
+    "version": "2.0.0",
+    "projectId": "aa712152dfc98b7fd31bd2eb209618762dec498ad368dc6075527b68d02fd3d3",
+    "components": {
+        "1bdc0ab44f99f92d": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "40dce608b1e8e36a",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_ESP32-S3-DEVBOARD-44P",
+                "Designator": "U1",
+                "Value": "ESP32-S3 DEV BOARD (44P)",
+                "UserDocLink": "",
+                "Symbol": "deebcf8b7c7659c1",
+                "Origin Footprint": "",
+                "Unique ID": "1bdc0ab44f99f92d",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie2",
+                "Reuse Block": "",
+                "DeviceName": "CA_ESP32-S3-DEVBOARD-44P",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "3V3",
+                    "number": "1",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "3V3",
+                    "number": "2",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RST",
+                    "number": "3",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "AMP_SD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "AMP_DIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "6",
+                    "number": "6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "7",
+                    "number": "7",
+                    "net": "LED_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "15",
+                    "number": "8",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "16",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "17",
+                    "number": "10",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "18",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "8",
+                    "number": "12",
+                    "net": "MOTOR_AIN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "13": {
+                    "name": "3",
+                    "number": "13",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "13"
+                    }
+                },
+                "14": {
+                    "name": "46",
+                    "number": "14",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "14"
+                    }
+                },
+                "15": {
+                    "name": "9",
+                    "number": "15",
+                    "net": "MOTOR_AIN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "15"
+                    }
+                },
+                "16": {
+                    "name": "10",
+                    "number": "16",
+                    "net": "MOTOR_PWMA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "16"
+                    }
+                },
+                "17": {
+                    "name": "11",
+                    "number": "17",
+                    "net": "KEY_EXIT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "17"
+                    }
+                },
+                "18": {
+                    "name": "12",
+                    "number": "18",
+                    "net": "KEY_OK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "18"
+                    }
+                },
+                "19": {
+                    "name": "13",
+                    "number": "19",
+                    "net": "KEY_DOWN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "19"
+                    }
+                },
+                "20": {
+                    "name": "14",
+                    "number": "20",
+                    "net": "KEY_UP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "20"
+                    }
+                },
+                "21": {
+                    "name": "5V",
+                    "number": "21",
+                    "net": "power_+5V",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "21"
+                    }
+                },
+                "22": {
+                    "name": "GND",
+                    "number": "22",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "22"
+                    }
+                },
+                "23": {
+                    "name": "GND",
+                    "number": "23",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "23"
+                    }
+                },
+                "24": {
+                    "name": "TX",
+                    "number": "24",
+                    "net": "U0TXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "24"
+                    }
+                },
+                "25": {
+                    "name": "RX",
+                    "number": "25",
+                    "net": "U0RXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "25"
+                    }
+                },
+                "26": {
+                    "name": "1",
+                    "number": "26",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "26"
+                    }
+                },
+                "27": {
+                    "name": "2",
+                    "number": "27",
+                    "net": "MIC_SD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "27"
+                    }
+                },
+                "28": {
+                    "name": "42",
+                    "number": "28",
+                    "net": "I2S_LRCK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "28"
+                    }
+                },
+                "29": {
+                    "name": "41",
+                    "number": "29",
+                    "net": "I2S_BCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "29"
+                    }
+                },
+                "30": {
+                    "name": "40",
+                    "number": "30",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "30"
+                    }
+                },
+                "31": {
+                    "name": "39",
+                    "number": "31",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "31"
+                    }
+                },
+                "32": {
+                    "name": "38",
+                    "number": "32",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "32"
+                    }
+                },
+                "33": {
+                    "name": "37",
+                    "number": "33",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "33"
+                    }
+                },
+                "34": {
+                    "name": "36",
+                    "number": "34",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "34"
+                    }
+                },
+                "35": {
+                    "name": "35",
+                    "number": "35",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "35"
+                    }
+                },
+                "36": {
+                    "name": "0",
+                    "number": "36",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "36"
+                    }
+                },
+                "37": {
+                    "name": "45",
+                    "number": "37",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "37"
+                    }
+                },
+                "38": {
+                    "name": "48",
+                    "number": "38",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "38"
+                    }
+                },
+                "39": {
+                    "name": "47",
+                    "number": "39",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "39"
+                    }
+                },
+                "40": {
+                    "name": "21",
+                    "number": "40",
+                    "net": "I2C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "40"
+                    }
+                },
+                "41": {
+                    "name": "20",
+                    "number": "41",
+                    "net": "I2C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "41"
+                    }
+                },
+                "42": {
+                    "name": "19",
+                    "number": "42",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "42"
+                    }
+                },
+                "43": {
+                    "name": "GND",
+                    "number": "43",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "43"
+                    }
+                },
+                "44": {
+                    "name": "GND",
+                    "number": "44",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "44"
+                    }
+                }
+            }
+        },
+        "51bfc0e5166a1c40": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "99f7c33961d09bcd",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_INMP441",
+                "Designator": "J1",
+                "Value": "INMP441",
+                "UserDocLink": "",
+                "Symbol": "1be07761567207c6",
+                "Origin Footprint": "",
+                "Unique ID": "51bfc0e5166a1c40",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie10",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_INMP441",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VDD",
+                    "number": "1",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "SD",
+                    "number": "3",
+                    "net": "MIC_SD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SCK",
+                    "number": "4",
+                    "net": "I2S_BCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "WS",
+                    "number": "5",
+                    "net": "I2S_LRCK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "L/R",
+                    "number": "6",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                }
+            }
+        },
+        "1fb9863844ab5169": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "186774592318b110",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_MAX98357A",
+                "Designator": "J2",
+                "Value": "MAX98357A",
+                "UserDocLink": "",
+                "Symbol": "114061c68774bc6f",
+                "Origin Footprint": "",
+                "Unique ID": "1fb9863844ab5169",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie14",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_MAX98357A",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VIN",
+                    "number": "1",
+                    "net": "3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "BCLK",
+                    "number": "3",
+                    "net": "I2S_BCLK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "LRC",
+                    "number": "4",
+                    "net": "I2S_LRCK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "DIN",
+                    "number": "5",
+                    "net": "AMP_DIN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "GAIN",
+                    "number": "6",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "SD",
+                    "number": "7",
+                    "net": "AMP_SD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                }
+            }
+        },
+        "bd3ee0abdb58119f": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e3ee6744ad4c002a",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_SSD1306",
+                "Designator": "J3",
+                "Value": "SSD1306",
+                "UserDocLink": "",
+                "Symbol": "9adb4615bab3e7e5",
+                "Origin Footprint": "",
+                "Unique ID": "bd3ee0abdb58119f",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie17",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_SSD1306",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "GND",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "VCC",
+                    "number": "2",
+                    "net": "VCC",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "SCL",
+                    "number": "3",
+                    "net": "I2C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "SDA",
+                    "number": "4",
+                    "net": "I2C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "7aadee231938cadd": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "5e9c3aef944c76f7",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_TB6612",
+                "Designator": "J4",
+                "Value": "TB6612",
+                "UserDocLink": "",
+                "Symbol": "bc0268f165c07daa",
+                "Origin Footprint": "",
+                "Unique ID": "7aadee231938cadd",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie20",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_TB6612",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VM",
+                    "number": "1",
+                    "net": "VM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VCC",
+                    "number": "3",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "STBY",
+                    "number": "4",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "AIN1",
+                    "number": "5",
+                    "net": "MOTOR_AIN1",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "AIN2",
+                    "number": "6",
+                    "net": "MOTOR_AIN2",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "PWMA",
+                    "number": "7",
+                    "net": "MOTOR_PWMA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                }
+            }
+        },
+        "188f82074eb8ca32": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "1f53dbd9aa8f60e9",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_BATTERY",
+                "Designator": "J5",
+                "Value": "MOTOR_VM",
+                "UserDocLink": "",
+                "Symbol": "91928fc245229eed",
+                "Origin Footprint": "",
+                "Unique ID": "188f82074eb8ca32",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie24",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_BATTERY",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VM",
+                    "number": "1",
+                    "net": "VM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "be1703a8306ee88a": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "2a97493636b6d8e4",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_HDR_UART",
+                "Designator": "J6",
+                "Value": "DEBUG_UART",
+                "UserDocLink": "",
+                "Symbol": "3a70f6137ec43b58",
+                "Origin Footprint": "",
+                "Unique ID": "be1703a8306ee88a",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie26",
+                "Reuse Block": "",
+                "DeviceName": "CA_HDR_UART",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "3V3",
+                    "number": "1",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "TX",
+                    "number": "3",
+                    "net": "U0TXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "RX",
+                    "number": "4",
+                    "net": "U0RXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "c39dab7994ba8bcb": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "57f6c902de01bfdc",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_SW_PUSH",
+                "Designator": "SW1",
+                "Value": "UP",
+                "UserDocLink": "",
+                "Symbol": "f7696ab492b5ba28",
+                "Origin Footprint": "",
+                "Unique ID": "c39dab7994ba8bcb",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie29",
+                "Reuse Block": "",
+                "DeviceName": "CA_SW_PUSH",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY_UP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "5cf9f4a776b330ee": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "57f6c902de01bfdc",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_SW_PUSH",
+                "Designator": "SW2",
+                "Value": "DOWN",
+                "UserDocLink": "",
+                "Symbol": "f7696ab492b5ba28",
+                "Origin Footprint": "",
+                "Unique ID": "5cf9f4a776b330ee",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie31",
+                "Reuse Block": "",
+                "DeviceName": "CA_SW_PUSH",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY_DOWN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "2f7d3d657bff299d": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "57f6c902de01bfdc",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_SW_PUSH",
+                "Designator": "SW3",
+                "Value": "OK",
+                "UserDocLink": "",
+                "Symbol": "f7696ab492b5ba28",
+                "Origin Footprint": "",
+                "Unique ID": "2f7d3d657bff299d",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie33",
+                "Reuse Block": "",
+                "DeviceName": "CA_SW_PUSH",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY_OK",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "a09384242b90f9e9": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "57f6c902de01bfdc",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_SW_PUSH",
+                "Designator": "SW4",
+                "Value": "EXIT",
+                "UserDocLink": "",
+                "Symbol": "f7696ab492b5ba28",
+                "Origin Footprint": "",
+                "Unique ID": "a09384242b90f9e9",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie35",
+                "Reuse Block": "",
+                "DeviceName": "CA_SW_PUSH",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "KEY_EXIT",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "power_GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "353b166cc2dee846": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d4068934ce82aa7a",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_R",
+                "Designator": "R1",
+                "Value": "330R",
+                "UserDocLink": "",
+                "Symbol": "2d02f84a2d0c4ffa",
+                "Origin Footprint": "",
+                "Unique ID": "353b166cc2dee846",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie37",
+                "Reuse Block": "",
+                "DeviceName": "CA_R",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "power_+3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "6eb2f7ba7a12821c": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "cfca02923da89e6b",
+                "Footprint": "",
+                "PCB Layer": "Default",
+                "Name": "CA_LED",
+                "Designator": "D1",
+                "Value": "LED",
+                "UserDocLink": "",
+                "Symbol": "b1f9278c9f2f6179",
+                "Origin Footprint": "",
+                "Unique ID": "6eb2f7ba7a12821c",
+                "Description": "",
+                "Group ID": "",
+                "Channel ID": "$1ie39",
+                "Reuse Block": "",
+                "DeviceName": "CA_LED",
+                "FootprintName": ""
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "K",
+                    "number": "1",
+                    "net": "LED_K",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "LED_A",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "power_+3V3": {
+                "net": "power_+3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AMP_SD": {
+                "net": "AMP_SD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "AMP_DIN": {
+                "net": "AMP_DIN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_K": {
+                "net": "LED_K",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_AIN1": {
+                "net": "MOTOR_AIN1",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_AIN2": {
+                "net": "MOTOR_AIN2",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MOTOR_PWMA": {
+                "net": "MOTOR_PWMA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY_EXIT": {
+                "net": "KEY_EXIT",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY_OK": {
+                "net": "KEY_OK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY_DOWN": {
+                "net": "KEY_DOWN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "KEY_UP": {
+                "net": "KEY_UP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "power_+5V": {
+                "net": "power_+5V",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "power_GND": {
+                "net": "power_GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "U0TXD": {
+                "net": "U0TXD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "U0RXD": {
+                "net": "U0RXD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "MIC_SD": {
+                "net": "MIC_SD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2S_LRCK": {
+                "net": "I2S_LRCK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2S_BCLK": {
+                "net": "I2S_BCLK",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C_SDA": {
+                "net": "I2C_SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C_SCL": {
+                "net": "I2C_SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "3V3": {
+                "net": "3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VCC": {
+                "net": "VCC",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VM": {
+                "net": "VM",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "LED_A": {
+                "net": "LED_A",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

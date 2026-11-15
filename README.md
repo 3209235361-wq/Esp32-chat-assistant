@@ -42,6 +42,10 @@ ESP32-S3 MCU · INMP441 microphone · MAX98357A amplifier · SSD1306 OLED · mot
 
 > The microphone and the amplifier **share the same I2S bus** (BCLK 41 / LRCK 42). The ESP32 is the bus master; 16 kHz / 16 bit / mono.
 
+**Full schematic & wiring diagram**: [hardware/](hardware/) — ESP32-S3 dev board + module wiring, LCEDA Pro project archive and netlist. Pin mapping table: [hardware/README.md](hardware/README.md).
+
+![Schematic](hardware/schematic.png)
+
 ## System architecture
 
 ```mermaid

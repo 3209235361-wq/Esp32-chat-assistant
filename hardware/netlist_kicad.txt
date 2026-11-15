@@ -1,0 +1,26 @@
+# Netlist (generated)
+
++3V3           : U1.1, U1.2, J1.1, J3.2, J4.3, J4.4, J6.1, R1.1
++5V            : U1.21, J2.1
+AMP_DIN        : U1.5, J2.5
+AMP_SD         : U1.4, J2.7
+GND            : U1.22, U1.23, U1.43, U1.44, J1.2, J1.6, J2.2, J3.1, J4.2, J5.2, J6.2, SW1.2, SW2.2, SW3.2, SW4.2
+I2C_SCL        : U1.41, J3.3
+I2C_SDA        : U1.40, J3.4
+I2S_BCLK       : U1.29, J1.4, J2.3
+I2S_LRCK       : U1.28, J1.5, J2.4
+KEY_DOWN       : U1.19, SW2.1
+KEY_EXIT       : U1.17, SW4.1
+KEY_OK         : U1.18, SW3.1
+KEY_UP         : U1.20, SW1.1
+LED_A          : R1.2, D1.2
+LED_K          : U1.7, D1.1
+MIC_SD         : U1.27, J1.3
+MOTOR_AIN1     : U1.12, J4.5
+MOTOR_AIN2     : U1.15, J4.6
+MOTOR_PWMA     : U1.16, J4.7
+U0RXD          : U1.25, J6.4
+U0TXD          : U1.24, J6.3
+VM             : J4.1, J5.1
+
+# Disconnected (NC) pins: see schematic
