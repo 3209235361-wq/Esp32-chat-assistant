@@ -1,7 +1,12 @@
 # Hardware — ESP32-S3 Dev Board + Module Wiring
 
-Schematic / wiring diagram for the voice assistant: an **ESP32-S3 44-pin dev board** plus the
-peripheral modules (INMP441, MAX98357A, SSD1306, TB6612, buttons, LED, motor battery).
+Schematic / wiring diagram of the **two-node** system: an **ESP32-S3 44-pin dev board**
+(voice, network, OLED, buttons) and an **STM32F103C8T6 node** (motor, LED), linked over a
+CAN bus through two TJA1050 transceivers.
+
+> This export is the **V2** drawing (2026-12-04) with the divider on the CAN RXD line. The
+> `epro2` archive and `netlist.txt` in this folder are still the V1 single-board version —
+> the V2 LCEDA project has not been committed yet.
 
 The dev-board symbol follows the **physical header order** of the board
 (left row top→bottom = pins 1–22, right row top→bottom = pins 23–44).
@@ -10,7 +15,7 @@ The dev-board symbol follows the **physical header order** of the board
 
 | File | Description |
 |---|---|
-| `schematic.png` / `schematic.svg` | High-resolution schematic export (2400 px wide PNG) |
+| `schematic.png` | V2 schematic export, 2026-12-04 (two nodes + CAN divider) |
 | `chat_assistant_devboard.epro2` | **LCEDA Pro project archive** — open with 嘉立创EDA专业版 (File → Open / Import) |
 | `netlist.txt` | Netlist exported from LCEDA (`.enet` JSON format) |
 | `devboard_wiring.kicad_sch` | KiCad 7 source (auto-generated baseline; the LCEDA project is the editable/authoritative one) |
@@ -30,10 +35,8 @@ right (23–44): GND TX RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND G
 | 3 | RST | not connected (on-board reset key) | — |
 | 4 | IO4 | MAX98357A SD (enable) | `AMP_SD` |
 | 5 | IO5 | MAX98357A DIN (I2S data) | `AMP_DIN` |
-| 7 | IO7 | LED cathode (active low) | `LED_K` |
-| 12 | IO8 | TB6612 AIN1 | `MOTOR_AIN1` |
-| 15 | IO9 | TB6612 AIN2 | `MOTOR_AIN2` |
-| 16 | IO10 | TB6612 PWMA | `MOTOR_PWMA` |
+| 8 | IO15 | TJA1050 #1 TXD (ESP32 → transceiver) | `CAN_TX` |
+| 9 | IO16 | TJA1050 #1 RXD, through the 1k/2k divider | `CAN_RX` |
 | 17 | IO11 | Button EXIT | `KEY_EXIT` |
 | 18 | IO12 | Button OK | `KEY_OK` |
 | 19 | IO13 | Button DOWN | `KEY_DOWN` |
@@ -49,8 +52,35 @@ right (23–44): GND TX RX 1 2 42 41 40 39 38 37 36 35 0 45 48 47 21 20 19 GND G
 | 41 | IO20 | SSD1306 SCL | `I2C_SCL` |
 | — | VM | battery J5 → TB6612 VM (motor supply) | `VM` |
 
-Unused board pins: 6 (IO6), 8–11 (IO15–IO18), 13 (IO3), 14 (IO46), 26 (IO1), 30–35, 36 (IO0),
-37–39 (IO45/48/47), 42 (IO19).
+Unused board pins: 6 (IO6), 7 (IO7), 10 (IO17), 11 (IO18), 12 (IO8), 13 (IO3), 14 (IO46),
+15 (IO9), 16 (IO10), 26 (IO1), 30–35, 36 (IO0), 37–39 (IO45/48/47), 42 (IO19).
+
+## STM32F103C8T6 node
+
+| Pin | Function | Net |
+|---|---|---|
+| PA4 / PA5 | TB6612 AIN1 / AIN2 (direction) | `MOTOR_AIN1` / `MOTOR_AIN2` |
+| PA2 | TB6612 PWMA — TIM2_CH3, 20 kHz | `MOTOR_PWMA` |
+| PB11 | LED through 1 kΩ (anode side, cathode to GND) | `LEDA` / `LED_K` |
+| PA12 | TJA1050 #2 TXD | `CAN_TX` |
+| PA11 | TJA1050 #2 RXD (3.3 V logic, no divider needed) | `CAN_RX` |
+
+TB6612: `VCC` and `STBY` tied to 3V3 (STBY must be high for the bridge to run), `VM` from the
+motor battery (J5), grounds common with both boards.
+
+## CAN link
+
+| Item | Value |
+|---|---|
+| Bitrate | 500 kbit/s (both nodes), bring-up in the firmware can drop to 125 kbit/s |
+| Bus lines | `CANH`–`CANH`, `CANL`–`CANL` between the two TJA1050s |
+| Transceiver supply | +5 V (both), common ground with the MCUs |
+| RXD level shift (ESP32 side) | R3 = 1 kΩ in series, R2 = 2 kΩ to GND → 3.33 V (measured 3.13 V under load) |
+| RXD level shift (STM32 side) | none — PA11 is 5 V tolerant |
+
+> **Open items before turning this into a PCB**: the `S` (pin 8) of both TJA1050s is left
+> floating in this export — tie it to **GND** (LOW = normal mode, HIGH = silent); and no
+> **120 Ω** termination is drawn — one resistor at each bus end, i.e. one per node.
 
 ## Notes / caveats
 

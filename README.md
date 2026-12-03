@@ -45,7 +45,7 @@ ESP32-S3 MCU · INMP441 microphone · MAX98357A amplifier · SSD1306 OLED · mot
 
 > **Motor and LED are no longer driven by the ESP32.** They moved to a separate STM32F103 node linked over CAN (`GPIO15` TX / `GPIO16` RX on the ESP32 side). The ESP32 sends a command frame (`0x100` motor, `0x101` LED: `[device, value]`) and the node replies with an ACK (`0x200`) only after the actuator has actually been updated, so the OLED shows the confirmed state rather than an optimistic one.
 
-**Full schematic & wiring diagram**: [hardware/](hardware/) — ESP32-S3 dev board + module wiring, LCEDA Pro project archive and netlist. Pin mapping table: [hardware/README.md](hardware/README.md).
+**Full schematic & wiring diagram**: [hardware/](hardware/) — both nodes (ESP32-S3 + STM32F103), the CAN transceivers with the 1 kΩ / 2 kΩ RXD divider, LCEDA Pro project archive and netlist. Pin mapping table: [hardware/README.md](hardware/README.md).
 
 ![Schematic](hardware/schematic.png)
 
