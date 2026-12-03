@@ -16,9 +16,9 @@
 
 ## Hardware photo
 
-![Hardware wiring](https://github.com/user-attachments/assets/f3b44d09-5725-4ab4-b08d-e4ee37cece99)
+![Hardware wiring](docs/images/hardware-v2.jpg)
 
-ESP32-S3 MCU · INMP441 microphone · MAX98357A amplifier · SSD1306 OLED · motor · LED
+ESP32-S3 MCU · INMP441 microphone · MAX98357A amplifier · SSD1306 OLED · motor · LED · **STM32F103 node + TJA1050 transceivers** — the two boards are linked over CAN; node firmware lives in [Chat-Assistant-STM32-Node](https://github.com/3209235361-wq/Chat-Assistant-STM32-Node).
 
 ## Features
 
@@ -37,10 +37,13 @@ ESP32-S3 MCU · INMP441 microphone · MAX98357A amplifier · SSD1306 OLED · mot
 | Amplifier | MAX98357A (I2S amplifier) | Playback | DIN → GPIO5, SD (enable) → GPIO4 |
 | Display | SSD1306 0.96" (I2C) | Local UI | see `components/SSD1306/ssd1306.h` |
 | Buttons | 4× tactile buttons | Menu navigation | UP 14 / DOWN 13 / OK 12 / EXIT 11 |
-| LED | Single-color LED (PWM dimming) | 4 brightness levels | GPIO7 (LEDC channel 1, 1 kHz) |
-| Motor | DC motor + driver board | 4 speed levels | AIN1 8 / AIN2 9 / PWMA 10 (10 kHz) |
+| Edge node | STM32F103C8T6 + TJA1050 | Motor / LED real-time control, ACK on execution | CAN: PA11 (RX) / PA12 (TX) @ 500 kbit/s |
+| LED | Single-color LED (software PWM) | 4 brightness levels | STM32: PB11 (~100 Hz) |
+| Motor | DC motor + TB6612 driver | 4 speed levels | STM32: PWMA PA2 (20 kHz) / AIN1 PA4 / AIN2 PA5 |
 
 > The microphone and the amplifier **share the same I2S bus** (BCLK 41 / LRCK 42). The ESP32 is the bus master; 16 kHz / 16 bit / mono.
+
+> **Motor and LED are no longer driven by the ESP32.** They moved to a separate STM32F103 node linked over CAN (`GPIO15` TX / `GPIO16` RX on the ESP32 side). The ESP32 sends a command frame (`0x100` motor, `0x101` LED: `[device, value]`) and the node replies with an ACK (`0x200`) only after the actuator has actually been updated, so the OLED shows the confirmed state rather than an optimistic one.
 
 **Full schematic & wiring diagram**: [hardware/](hardware/) — ESP32-S3 dev board + module wiring, LCEDA Pro project archive and netlist. Pin mapping table: [hardware/README.md](hardware/README.md).
 
@@ -110,6 +113,7 @@ components/
   LED_and_KEY/    button debounce + LED PWM dimming
   Monitor/        motor PWM speed control
   Command_Handle/ voice command table (Cmd_t) + unified dispatch
+  My_Can/         CAN (TWAI) link to the STM32 node: command frames, ACK handling, bus-off recovery
   check_err/      init error-check macros (CHECK_ERR / CHECK_POINTER / INIT_CHECK_ERR)
 main/
   main.c            task creation, queues and semaphores, init flow
