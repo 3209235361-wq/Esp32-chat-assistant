@@ -1,8 +1,8 @@
 #include "handle_cmd.h"
-#include "led.h"
-#include "Monitor.h"
 #include "audio.h"
 #include "voice_client.h"
+#include "my_can.h"
+#include <assert.h>
 #include <string.h>
 
 static void led_to_on();
@@ -41,42 +41,44 @@ static Cmd_t cmd_gear[GEAR_TOTAL]={
     {"voice_en_us",voice_to_en},
 };
 
-//--- led ---
+/* led and motor are handled by can(stm32) */
+//--- led(stm32) ---
 static void led_to_on(){
-    Set_Level_LED(LED_DEFAULT_BRIGHTNESS);
-    node_led.state=LED_DEFAULT_T;
+    assert(node_led.can_flag == true);
+    can_send_pending(&node_led,GEAR_DEFAULT_T);
 }
 static void led_to_off(){
-    Set_Level_LED(LED_CLOSE);
-    node_led.state=LED_CLOSE_T;
+    assert(node_led.can_flag == true);
+    can_send_pending(&node_led,GEAR_CLOSE_T);
 }
 static void led_to_middle(){
-    Set_Level_LED(LED_MIDDLE_BRIGHTNESS);
-    node_led.state=LED_MIDDLE_T;
+    assert(node_led.can_flag == true);
+    can_send_pending(&node_led,GEAR_MIDDLE_T);
 }
 static void led_to_high(){
-    Set_Level_LED(LED_MAX_BRIGHTNESS);
-    node_led.state=LED_MAX_T;
+    assert(node_led.can_flag == true);
+    can_send_pending(&node_led,GEAR_MAX_T);
 }
-//--- motor ---
+//--- motor(stm32) ---
 static void motor_to_on(){
-    motor_set_speed(DEFAULT_SPEED);
-    node_motor.state=DEFAULT_SPEED_T;
+    assert(node_motor.can_flag == true);
+    can_send_pending(&node_motor,GEAR_DEFAULT_T);
 }
 static void motor_to_off(){
-    motor_set_speed(MOTOR_CLOSE);
-    node_motor.state=MOTOR_CLOSE_T;
+    assert(node_motor.can_flag == true);
+    can_send_pending(&node_motor,GEAR_CLOSE_T);
 }
 static void motor_to_middle(){
-    motor_set_speed(MIDDLE_SPEED);
-    node_motor.state=MIDDLE_SPEED_T;
+    assert(node_motor.can_flag == true);
+    can_send_pending(&node_motor,GEAR_MIDDLE_T);
 }
 static void motor_to_high(){
-    motor_set_speed(MAX_SPEED);
-    node_motor.state=MAX_SPEED_T;
+    assert(node_motor.can_flag == true);
+    can_send_pending(&node_motor,GEAR_MAX_T);
 }
 
-//--- volume ---
+/* volume and voice are handled by local mcu(esp32) */
+//--- volume(esp32) ---
 static void volume_to_high(){
     spk_set_volume(VOLUME_MAX);
     node_volume.state=VOLUME_MAX_T;
@@ -97,7 +99,7 @@ static void volume_to_close(){
     node_volume.state=VOLUME_CLOSE_T;
 }
 
-//--- voice ---
+//--- voice(esp32) ---
 static void voice_to_female(){
     vocal_line_set(STD_CHINESE_FM_MODEL);
     node_voice.state=STD_CHINESE_FM_MODEL;

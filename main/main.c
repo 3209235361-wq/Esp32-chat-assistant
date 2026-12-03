@@ -13,6 +13,7 @@
 #include "device_manager.h"
 #include "voice_client.h"
 #include "wakeup.h"
+#include "my_can.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/queue.h"
@@ -60,13 +61,18 @@ SemaphoreHandle_t for_command = NULL;
 SemaphoreHandle_t buf_free[2]={NULL,NULL};//for mic and play
 
 static Header_t header;
-Node_t node_motor={.name="motor",.label="1.Motor state",.state=MOTOR_CLOSE_T,.state_index=motor_state,.state_table=motor_str_state,.list={NULL,NULL},.func=motor_adjust};
-Node_t node_led={.name="led",.label="2.LED state",.state=LED_CLOSE_T,.state_index=led_state,.state_table=led_str_state,.list={NULL,NULL},.func=led_adjust};
-Node_t node_volume={.name="volume",.label="3.Adjust volume",.state=VOLUME_DEFAULT_T,.state_index=volume_state,.state_table=volume_str_state,.list={NULL,NULL},.func=volume_adjust};
-Node_t node_voice={.name="voice",.label="4.Switch voice",.state=STD_CHINESE_FM_MODEL,.state_index=voice_state,.state_table=voice_str_state,.list={NULL,NULL},.func=voice_adjust};
+Node_t node_motor={.name="motor",.label="1.Motor state",.state=GEAR_CLOSE_T,.state_index=motor_state,.state_table=motor_str_state,.list={NULL,NULL},.func=motor_adjust,
+.can_flag=true,.device_number=0,.can_id=MOTOR_ID};
+Node_t node_led={.name="led",.label="2.LED state",.state=GEAR_CLOSE_T,.state_index=led_state,.state_table=led_str_state,.list={NULL,NULL},.func=led_adjust,
+.can_flag=true,.device_number=1,.can_id=LED_ID};
+Node_t node_volume={.name="volume",.label="3.Adjust volume",.state=VOLUME_DEFAULT_T,.state_index=volume_state,.state_table=volume_str_state,.list={NULL,NULL},.func=volume_adjust,
+.can_flag=false};
+Node_t node_voice={.name="voice",.label="4.Switch voice",.state=STD_CHINESE_FM_MODEL,.state_index=voice_state,.state_table=voice_str_state,.list={NULL,NULL},.func=voice_adjust,
+.can_flag=false};
 
 #define REFRESH_VALUE 0xFF
 void wifi_change_to(void);
+static void can_ack(uint8_t device_number);
 static void dump_stack_usage(void);
 
 //for wakeup
@@ -273,9 +279,24 @@ static void Task_OLED_Display(void *parameter){
     show_outside(&header,original_list);
     ssd1306_update();
     while(1){
-        if(xQueueReceive(key_queue, &key_state, portMAX_DELAY)!=pdTRUE){
+        BaseType_t got=xQueueReceive(key_queue, &key_state, pdMS_TO_TICKS(100));
+
+        // check pending timeout even when no key/refresh event arrives
+        xSemaphoreTake(for_command,portMAX_DELAY);
+        for(mList_t *p=header.head.next;p != &header.head;p=p->next){
+            Node_t *node=container_of(p,Node_t,list);
+            if(node->pending_valid && (int)(xTaskGetTickCount()-node->pending_deadline)>=0){
+                node->pending_valid=false;
+                ESP_LOGW("can","device %d no ack in time",node->device_number);
+                 // state stays the last value
+            }
+        }
+        xSemaphoreGive(for_command);
+
+        if(got != pdTRUE){
             continue;
         }
+
         if(oled_pos == OLED_OUTSIDE){
             switch(key_state){
                 case UP:
@@ -337,6 +358,14 @@ static void Task_OLED_Display(void *parameter){
     }
 }
 
+static void Can_Receive_Task(void *parameter){
+    twai_message_t rx_msg_buffer={0};
+    while(1){
+        can_receive_ack(&rx_msg_buffer,100);
+        my_can_poll();
+    }
+}
+
 void app_main(void)
 {
     for_command=xSemaphoreCreateMutex();
@@ -359,9 +388,11 @@ void app_main(void)
     ssd1306_update();
 
     KEY_Init();INIT_CHECK_ERR(key_init_err_cnt,"KEY");
-    LED_Init();INIT_CHECK_ERR(led_init_err_cnt,"LED");
-    Monitor_Init();INIT_CHECK_ERR(monitor_init_err_cnt,"MONITOR");
     WakeEngine_Init();INIT_CHECK_ERR(wakeup_init_err_cnt,"WAKEUP");
+    
+    // register can callback function for refreshing the ssd1306 display
+    can_ack_cb(can_ack);
+    My_Can_Init();INIT_CHECK_ERR(my_can_init_err_cnt,"MY_CAN");
     
     list_init(&header);
     list_insert_tail(&header,&node_motor);
@@ -427,6 +458,7 @@ void app_main(void)
     xTaskCreate(Task_AFE_Mic, "Mic", 4096, NULL, 3, &task_handle);
     xTaskCreate(Task_Handle_Play, "Play", 8192, NULL, 2, NULL);
     xTaskCreate(Task_Command, "Command", 4096, NULL, 1, NULL);
+    xTaskCreate(Can_Receive_Task, "Can_Receive_Task", 4096, NULL, 1, NULL);
 
     //----- quantifiable --------
     static int64_t last = 0;
@@ -453,6 +485,17 @@ void app_main(void)
 }
 
 void wifi_change_to(void){
+    int r=REFRESH_VALUE;
+    xQueueSend(key_queue,&r,0);//不阻塞
+}
+static void can_ack(uint8_t device_number){
+    xSemaphoreTake(for_command,portMAX_DELAY);
+    Node_t *node=find_dev(&header,device_number);
+    if(node&&node->pending_valid){
+        node->pending_valid=false;
+        node->state=node->pending_state;
+    }
+    xSemaphoreGive(for_command);
     int r=REFRESH_VALUE;
     xQueueSend(key_queue,&r,0);//不阻塞
 }
