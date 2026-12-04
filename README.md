@@ -153,6 +153,10 @@ Wi-Fi SSID / password and backend IP / port all come from `idf.py menuconfig` (`
 
 `CHECK_ERR` / `CHECK_POINTER` increment an error counter at every init step, and `INIT_CHECK_ERR` asserts at the end of `app_main`. On failure the device logs the error count and stops instead of running half-initialized (a `malloc` failure in `Task_AFE_Mic` also stops, avoiding a null-pointer dereference).
 
+**7. Command/ACK instead of fire-and-forget for the remote node**
+
+Motor and LED live on the STM32, so a successful `twai_transmit` says nothing about whether they moved. Each command therefore puts the node into a *pending* state (`pending_state` + `pending_valid` + a 500 ms deadline) and the display value stays on the last confirmed one; only an ACK frame from the executor promotes the pending value into `node->state`. If no ACK arrives, the flag is cleared and a warning is logged — the OLED never shows a step that was not actually executed. The timeout is driven by the UI queue's own 100 ms receive timeout, not by key events alone. See [`docs/can-pending.md`](docs/can-pending.md).
+
 ## Measurements
 
 > Method: microsecond timestamps from `esp_timer_get_time()` (wake / recording end / response received / amplifier enable); the main loop samples internal heap, PSRAM and chip temperature every 10 minutes.
