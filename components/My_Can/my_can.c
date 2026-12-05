@@ -18,8 +18,8 @@ static Ack_Info ack_info[DEVICE_NUMBER]={
 };
 
 // callback function for refreshing the ssd1306 display
-static void (*can_cb)(uint8_t device_number);
-void can_ack_cb(void (*cb)(uint8_t device_number)){
+static void (*can_cb)(uint8_t device_number,uint8_t gear);
+void can_ack_cb(void (*cb)(uint8_t device_number,uint8_t gear)){
     can_cb=cb;
 }
 
@@ -50,11 +50,11 @@ esp_err_t My_Can_Receive(twai_message_t *rx_msg,uint32_t timeout_ms){
     return ESP_OK;
 }
 
-esp_err_t can_send_device(uint32_t can_id,uint8_t device_number,uint8_t value){
+esp_err_t can_send_device(uint32_t can_id,uint8_t device_number,uint8_t gear){
     twai_message_t tx_msg={
         .identifier=can_id,
         .data_length_code=2,
-        .data={device_number,value},
+        .data={device_number,gear},
     };
     esp_err_t ret=My_Can_Transmit(&tx_msg);
     if(ret!=ESP_OK){
@@ -69,21 +69,21 @@ esp_err_t can_receive_ack(twai_message_t *msg,uint32_t timeout_ms){
         return ret;
     }
     if(ret!=ESP_OK){
-        ESP_LOGW(TAG_CAN,"receive failed :%s",esp_err_to_name(ret));
+        ESP_LOGD(TAG_CAN,"receive failed :%s",esp_err_to_name(ret));
         return ret;
     }
     for(int i=0;i<DEVICE_NUMBER;i++){
-        if(msg->identifier==ack_info[i].ack_id&&msg->data_length_code==2&&(!msg->rtr)){
+        if(msg->identifier==ack_info[i].ack_id&&msg->data_length_code==3&&(!msg->rtr)){
             if(msg->data[0]==ack_info[i].ack&&msg->data[1]==ack_info[i].device_number){
                 if(can_cb){
-                can_cb(ack_info[i].device_number);
-                ESP_LOGI(TAG_CAN,"device:%s number:%d receive ack_id:0x%03"PRIx32" ack:0x%02x",
-                     ack_info[i].device_name,ack_info[i].device_number,
-                     ack_info[i].ack_id,ack_info[i].ack);
+                can_cb(ack_info[i].device_number,msg->data[2]);
+                ESP_LOGI(TAG_CAN,"device:%s number:%d gear:%d receive ack_id:0x%03"PRIx32" ack:0x%02x",
+                     ack_info[i].device_name,ack_info[i].device_number,msg->data[2],msg->identifier,
+                     ack_info[i].ack);
                 return ESP_OK;
                 }
                 else{
-                    ESP_LOGW(TAG_CAN,"callback function is not registered");
+                    ESP_LOGD(TAG_CAN,"callback function is not registered");
                     return ESP_FAIL;
                 }
             } 

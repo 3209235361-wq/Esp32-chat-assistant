@@ -38,11 +38,29 @@
 - **超时检查必须由队列的 100 ms 接收超时驱动。** 如果把 `xQueueReceive` 写成 `portMAX_DELAY`，只有按键或刷新事件到来时才会检查超时；没人操作时永远不会报，这个机制就静默失效了。
 - **deadline 用有符号差值比较**（`(int)(xTaskGetTickCount() - deadline) >= 0`），tick 回绕时才不会瞬间判定超时。
 
-## 已知缺口：ACK 没有带值
+## ACK 原样回显执行值
 
-现在的确认判据是"ID + 设备号匹配"，不是"值匹配"。连续按两下时，如果第二条命令在 STM32 侧被软件 FIFO 丢弃（硬件已 ACK、软件没读走），第一条的 ACK 会把 `state` 直接设成**最新**的 `pending_state`，而硬件停在上一个值——屏幕与硬件静默分叉，且因为 pending 已经被清空，不会再触发超时告警。
+ACK 的 `data[2]` 是 **STM32 实际执行的那个值**（0 / 128 / 200 / 255），原样回显；ESP32 拿自己发出去的值来比对：
 
-修法：ACK 帧带上执行值（`data = {value, device_number}`），回调里比对 `value == pending_state` 才确认，否则保持 pending 等超时。
+```c
+if (node && node->pending_valid && gear == node->state_index[node->pending_state]) {
+    node->pending_valid = false;
+    node->state = node->pending_state;      // state 是索引
+}
+```
+
+值对不上就不确认，pending 保持有效，到点自然走超时路径——这正是"第二条命令被对端 FIFO 丢掉"时想要的行为。
+
+**为什么不在执行端（STM32）把值查表换成索引再回传**：这样能跑，但等于把发送方的档位梯子复制到了执行端。一旦某一侧改了 `GEAR_MIDDLE` 的数值，另一侧查不到表就不回 ACK，现象是**"确认超时，但硬件其实动了"**——最难查的一类故障。ACK 的语义应当只是"I 执行了 X"，这样两端都不需要知道对方的表，msh 里手工发的非标值（如 `can_send 0x101 1 150`）也能正常确认。
+
+## 验证
+
+| 场景 | 期望 | 实测 |
+|---|---|---|
+| 连按 4 次 | 每次都被确认，档位依次递增 | 0 → 1 → 2 → 3 → 0，全中 |
+| STM32 断电时按键 2 次 | 各 500 ms 后 WARN，显示保持原档位 | 两次 `no ack in time` |
+| 上电后再按键 | 立即恢复确认 | 恢复后第一次按键即收到 ACK |
+| 快速连按 10 次 | 一次不丢（考验对端 3 层 FIFO） | 10 条 ACK，间隔约 290 ms，无丢失 |
 
 ## 代码位置
 

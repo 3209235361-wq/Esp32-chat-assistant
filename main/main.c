@@ -72,8 +72,10 @@ Node_t node_voice={.name="voice",.label="4.Switch voice",.state=STD_CHINESE_FM_M
 
 #define REFRESH_VALUE 0xFF
 void wifi_change_to(void);
-static void can_ack(uint8_t device_number);
+static void can_ack(uint8_t device_number,uint8_t gear);
 static void dump_stack_usage(void);
+
+static twai_message_t rx_msg_buffer={0};
 
 //for wakeup
 extern i2s_chan_handle_t rx_handle;
@@ -359,7 +361,7 @@ static void Task_OLED_Display(void *parameter){
 }
 
 static void Can_Receive_Task(void *parameter){
-    twai_message_t rx_msg_buffer={0};
+    
     while(1){
         can_receive_ack(&rx_msg_buffer,100);
         my_can_poll();
@@ -488,10 +490,10 @@ void wifi_change_to(void){
     int r=REFRESH_VALUE;
     xQueueSend(key_queue,&r,0);//不阻塞
 }
-static void can_ack(uint8_t device_number){
+static void can_ack(uint8_t device_number,uint8_t gear){
     xSemaphoreTake(for_command,portMAX_DELAY);
     Node_t *node=find_dev(&header,device_number);
-    if(node&&node->pending_valid){
+    if(node&&node->pending_valid&&gear==node->state_index[node->pending_state]){
         node->pending_valid=false;
         node->state=node->pending_state;
     }

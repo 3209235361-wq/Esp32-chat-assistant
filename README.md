@@ -155,7 +155,7 @@ Wi-Fi SSID / password and backend IP / port all come from `idf.py menuconfig` (`
 
 **7. Command/ACK instead of fire-and-forget for the remote node**
 
-Motor and LED live on the STM32, so a successful `twai_transmit` says nothing about whether they moved. Each command therefore puts the node into a *pending* state (`pending_state` + `pending_valid` + a 500 ms deadline) and the display value stays on the last confirmed one; only an ACK frame from the executor promotes the pending value into `node->state`. If no ACK arrives, the flag is cleared and a warning is logged — the OLED never shows a step that was not actually executed. The timeout is driven by the UI queue's own 100 ms receive timeout, not by key events alone. See [`docs/can-pending.md`](docs/can-pending.md).
+Motor and LED live on the STM32, so a successful `twai_transmit` says nothing about whether they moved. Each command therefore puts the node into a *pending* state (`pending_state` + `pending_valid` + a 500 ms deadline) and the display value stays on the last confirmed one; only an ACK frame from the executor promotes the pending value into `node->state`. If no ACK arrives, the flag is cleared and a warning is logged — the OLED never shows a step that was not actually executed. The timeout is driven by the UI queue's own 100 ms receive timeout, not by key events alone. The ACK echoes back the value that was actually applied, so the ESP32 compares it with the value it sent — neither side needs to know the other's gear table. See [`docs/can-pending.md`](docs/can-pending.md).
 
 ## Measurements
 

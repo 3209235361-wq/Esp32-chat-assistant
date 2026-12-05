@@ -8,12 +8,12 @@
 /* transmit message format */
 // identifier: DEVICE_ID
 // data_length_code: 2
-// data: <device_number>, <value>
+// data: <device_number>, <gear>
 
 /* receive message format */
 // identifier: IDENTICAL_ACK_ID
-// data_length_code: 2
-// data: <ack>, <device_number>
+// data_length_code: 3
+// data: <ack>, <device_number>, <gear>
 
 
 /* gear can be modified */
@@ -54,12 +54,12 @@ typedef struct ack_info{
     const char *device_name;
 }Ack_Info;
 
-extern void can_ack_cb(void (*cb)(uint8_t device_number));
+extern void can_ack_cb(void (*cb)(uint8_t device_number,uint8_t gear));
 extern int my_can_init_err_cnt;
 void My_Can_Init(void);
 esp_err_t My_Can_Transmit(twai_message_t *tx_msg);
 esp_err_t My_Can_Receive(twai_message_t *rx_msg,uint32_t timeout_ms);
-esp_err_t can_send_device(uint32_t can_id,uint8_t device_number,uint8_t value);
+esp_err_t can_send_device(uint32_t can_id,uint8_t device_number,uint8_t gear);
 esp_err_t can_receive_ack(twai_message_t *msg,uint32_t timeout_ms);
 void my_can_poll(void);
 
